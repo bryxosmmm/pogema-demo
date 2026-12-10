@@ -62,6 +62,7 @@ canvas.addEventListener('webglcontextlost', event => {
 });
 var Module = {
   canvas,
+  locateFile(path, prefix) { return `${prefix}${path}?v=2`; },
   onAbort() { reportError('Simulator could not start. Reload or try a WebGL-enabled browser.'); },
   onRuntimeInitialized() {
     status.textContent = '16 × 16 · 12 rovers · Prior Mixed · live simulation';
