@@ -14,6 +14,7 @@ emcc src/puffercpu.c "$raylib/lib/libraylib.a" -O3 \
   -I. -Isrc -Ivendor -I"$raylib/include" \
   -DPLATFORM_WEB -DGRAPHICS_API_OPENGL_ES3 -DPUFFERCPU_EVAL_MAIN \
   '-DENV_HEADER="ocean/pogema/pogema.h"' '-DPUFFER_ENV_NAME="pogema"' \
+  -DPOGEMA_DEFAULT_SPS=8 \
   -sUSE_GLFW=3 -sUSE_WEBGL2=1 -sASYNCIFY -sFORCE_FILESYSTEM=1 \
   -sINITIAL_MEMORY=32MB -sALLOW_MEMORY_GROWTH -sSTACK_SIZE=512KB \
   --js-library "$site/vsync.js" --shell-file "$site/shell.html" \
