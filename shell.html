@@ -8,9 +8,11 @@
 * { box-sizing: border-box; }
 body { margin: 0; min-height: 100dvh; display: grid; place-items: center; padding: 12px; }
 main { width: min(100%, 800px, max(320px, calc((100dvh - 100px) * 800 / 780))); min-width: 0; }
-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; padding: 0 8px 8px; }
-h1 { margin: 0; font-size: 1.15rem; }
-nav { display: flex; gap: 6px; }
+header { padding: 0 8px 8px; }
+nav { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+.speed { display: flex; align-items: center; gap: 6px; font-size: .85rem; }
+.speed input { width: clamp(72px, 18vw, 130px); accent-color: #c4e86b; }
+.speed output { min-width: 7ch; font-variant-numeric: tabular-nums; }
 button { border: 1px solid #54636c; border-radius: 6px; background: #303d45; color: inherit; padding: .35rem .65rem; cursor: pointer; }
 button:focus-visible { outline: 2px solid #c4e86b; }
 canvas { display: block; width: 100%; aspect-ratio: 800 / 780; background: #12181c; border: 1px solid #303d45; border-radius: 8px; }
@@ -23,6 +25,10 @@ p { font-size: .8rem; margin: 6px 8px 0; }
     <button id="pause" disabled>Pause</button>
     <button id="restart" disabled>Restart</button>
     <button id="fullscreen" disabled>Fullscreen</button>
+    <label class="speed" for="speed">Speed
+      <input id="speed" type="range" min="1" max="30" value="8" disabled>
+      <output id="speed-value" for="speed">8 ticks/s</output>
+    </label>
   </nav></header>
   <canvas id="canvas" tabindex="0" aria-label="Live warehouse simulation"></canvas>
   <p id="status" role="status">Loading simulator and Prior Mixed…</p>
@@ -33,6 +39,12 @@ const status = document.getElementById('status');
 const pause = document.getElementById('pause');
 const restart = document.getElementById('restart');
 const fullscreen = document.getElementById('fullscreen');
+const speed = document.getElementById('speed');
+const speedValue = document.getElementById('speed-value');
+speed.addEventListener('input', () => {
+  Module.pogemaSpeed = speed.valueAsNumber;
+  speedValue.value = `${speed.value} ticks/s`;
+});
 let resumeFrame;
 function reportError(message) {
   status.dataset.error = '';
@@ -62,11 +74,11 @@ canvas.addEventListener('webglcontextlost', event => {
 });
 var Module = {
   canvas,
-  locateFile(path, prefix) { return `${prefix}${path}?v=2`; },
+  pogemaSpeed: speed.valueAsNumber,
   onAbort() { reportError('Simulator could not start. Reload or try a WebGL-enabled browser.'); },
   onRuntimeInitialized() {
     status.textContent = '16 × 16 · 12 rovers · Prior Mixed · live simulation';
-    pause.disabled = restart.disabled = false;
+    pause.disabled = restart.disabled = speed.disabled = false;
     fullscreen.disabled = !document.fullscreenEnabled;
   }
 };
